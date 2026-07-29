@@ -1,0 +1,51 @@
+# =============================================================================
+# Text Summarizer and Auto Tag Generator — Python Dependencies
+# Python 3.12 recommended
+# =============================================================================
+
+# --- Web framework (FastAPI backend) ---
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+
+# --- Configuration ---
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# --- Database (SQLite via SQLAlchemy) ---
+sqlalchemy==2.0.36
+
+# --- Deep learning & transformers ---
+torch==2.5.1
+transformers==4.47.1
+sentencepiece==0.2.0
+accelerate==1.2.1
+
+# --- Classical ML (extractive summarization) ---
+scikit-learn==1.6.0
+numpy==2.2.1
+
+# --- Tag generation ---
+keybert==0.8.5
+yake==0.4.8
+rake-nltk==1.0.6
+
+# --- Document parsing (PDF, DOCX) ---
+pypdf==5.1.0
+python-docx==1.1.2
+
+# --- Evaluation metrics ---
+rouge-score==0.1.2
+sacrebleu==2.4.3
+nltk==3.9.1
+
+# --- PDF export ---
+reportlab==4.2.5
+
+# --- System monitoring (inference time, memory usage) ---
+psutil==6.1.1
+
+# --- Testing ---
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1
