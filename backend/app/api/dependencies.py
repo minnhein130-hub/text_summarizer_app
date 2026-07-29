@@ -1,4 +1,9 @@
-"""FastAPI dependency injection (DB sessions, model registry).
+"""FastAPI dependency injection helpers."""
 
-Implementation planned for Step 11.
-"""
+import logging
+from typing import Any
+
+
+def get_app_logger(name: str | None = None) -> Any:
+    """Return a configured application logger."""
+    return logging.getLogger(name or __name__)
