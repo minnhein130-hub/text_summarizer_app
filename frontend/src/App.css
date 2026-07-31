@@ -1,0 +1,30 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nav-link {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.nav-link-active {
+  font-weight: 700;
+}
+
+.page-card {
+  display: grid;
+  gap: 0.75rem;
+}
