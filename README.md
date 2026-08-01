@@ -1,5 +1,25 @@
 # Text Summarizer and Auto Tag Generator
 
+[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18-61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+## Table of Contents
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Screenshots](#screenshots)
+- [Demo](#demo)
+- [Deployment](#deployment)
+- [Testing](#testing)
+- [Future Work](#future-work)
+- [Acknowledgements](#acknowledgements)
+- [Author](#author)
+
 ## Overview
 This project is a full-stack natural language processing application that helps users summarize long documents and extract relevant keywords from text. It combines a FastAPI backend with a responsive React and TypeScript frontend to provide a modern, user-friendly workflow for text analysis.
 
@@ -12,7 +32,12 @@ This project is a full-stack natural language processing application that helps 
 - Responsive React frontend
 - REST API with FastAPI
 
-## Technology Stack
+## Architecture
+A modular architecture separates the API, services, infrastructure, and frontend layers for maintainability and future extension.
+
+> Architecture diagram placeholder: add a Mermaid or image diagram here for a professional portfolio presentation.
+
+## Installation
 
 Frontend
 - React
@@ -86,36 +111,33 @@ docs/
 - Backend: http://localhost:8000
 - Frontend: http://localhost:5173
 
-## API Endpoints
+## Usage
 
-### Summarization
-- POST /api/summarize/abstractive
-
-### Tag generation
-- POST /api/tags/generate
-
-### Document parsing
-- POST /api/document/parse
-
-### Document processing
-- POST /api/process-document
+### API Endpoints
+- Summarization: POST /api/summarize/abstractive
+- Tag generation: POST /api/tags/generate
+- Document parsing: POST /api/document/parse
+- Document processing: POST /api/process-document
 
 ## Screenshots
 
-### Home
+### Home page
 Placeholder for a screenshot of the home interface.
 
-### Summarization
+### Summarization page
 Placeholder for a screenshot of the summarization page.
 
-### Tags
+### Tag generation page
 Placeholder for a screenshot of the tag generation page.
 
-### Document Processing
+### Document processing page
 Placeholder for a screenshot of the document upload and processing workflow.
 
 ### Swagger UI
 Placeholder for a screenshot of the FastAPI Swagger documentation.
+
+## Demo
+A step-by-step demo guide is available in [docs/demo.md](docs/demo.md).
 
 ## Live Demo
 Placeholder for a live deployment URL once the application is hosted.
@@ -148,13 +170,19 @@ npm test
 npm run build
 ```
 
-## Future Improvements
+## Future Work
 - User authentication
 - History of summaries
 - Export to PDF
 - Multiple languages
 - Docker deployment
 - Cloud deployment
+
+## Acknowledgements
+Special thanks to the open-source communities behind FastAPI, React, Transformers, KeyBERT, YAKE, RAKE, and the supporting NLP libraries used in this project.
+
+## Author
+Developed as a university final-year project and GitHub portfolio project.
 
 ## License
 MIT
