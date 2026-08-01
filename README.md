@@ -1,36 +1,138 @@
 # Text Summarizer and Auto Tag Generator
 
-A production-quality NLP application that generates concise summaries and automatic tags/keywords from long text documents.
+## Overview
+This project is a full-stack natural language processing application that helps users summarize long documents and extract relevant keywords from text. It combines a FastAPI backend with a responsive React and TypeScript frontend to provide a modern, user-friendly workflow for text analysis.
 
-## Features (Planned)
+## Features
+- Extractive summarization
+- Abstractive summarization
+- Keyword extraction with KeyBERT, YAKE, and RAKE
+- Document upload for TXT, PDF, and DOCX files
+- Document processing pipeline for text extraction, summarization, and tagging
+- Responsive React frontend
+- REST API with FastAPI
 
-- Abstractive and extractive summarization
-- Automatic tag generation (KeyBERT, YAKE, RAKE)
-- PDF and DOCX upload support
-- Summary history with search
-- Confidence scores and model comparison
-- REST API with responsive React UI
+## Technology Stack
 
-## Tech Stack
+Frontend
+- React
+- TypeScript
+- Vite
+- Axios
 
-- **Backend:** Python, FastAPI, PyTorch, Hugging Face Transformers, scikit-learn, SQLite
-- **Frontend:** React (Vite)
-- **Evaluation:** ROUGE, BLEU, inference time, memory usage
+Backend
+- FastAPI
+- Python
+- Transformers
+- Sumy
+- KeyBERT
+- YAKE
+- RAKE
+- PyMuPDF
+- python-docx
+
+Testing
+- Pytest
+- Vitest
 
 ## Project Structure
 
-```
-backend/     FastAPI application (Clean Architecture)
-frontend/    React SPA
-notebooks/   Model comparison experiments
-dataset/     Sample documents for evaluation
-docs/        Architecture and API documentation
+```text
+backend/
+  app/
+    api/
+    core/
+    database/
+    infrastructure/
+    schemas/
+    services/
+    utils/
+  tests/
+frontend/
+  src/
+    api/
+    components/
+    pages/
+notebooks/
+dataset/
+docs/
 ```
 
-## Development
+## Installation
 
-This project is built incrementally, one step at a time. See `docs/architecture.md` for design details.
+### Backend setup
+1. Create and activate a virtual environment.
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Start the backend server:
+   ```bash
+   uvicorn backend.app.main:app --reload
+   ```
+
+### Frontend setup
+1. Navigate to the frontend folder.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+### Running both servers
+- Backend: http://localhost:8000
+- Frontend: http://localhost:5173
+
+## API Endpoints
+
+### Summarization
+- POST /api/summarize/abstractive
+
+### Tag generation
+- POST /api/tags/generate
+
+### Document parsing
+- POST /api/document/parse
+
+### Document processing
+- POST /api/process-document
+
+## Screenshots
+
+### Home
+Placeholder for a screenshot of the home interface.
+
+### Summarization
+Placeholder for a screenshot of the summarization page.
+
+### Tags
+Placeholder for a screenshot of the tag generation page.
+
+### Document Processing
+Placeholder for a screenshot of the document upload and processing workflow.
+
+### Swagger UI
+Placeholder for a screenshot of the FastAPI Swagger documentation.
+
+## Testing
+Run the following commands:
+
+```bash
+pytest
+npm test
+npm run build
+```
+
+## Future Improvements
+- User authentication
+- History of summaries
+- Export to PDF
+- Multiple languages
+- Docker deployment
+- Cloud deployment
 
 ## License
-
-TBD
+MIT
