@@ -117,6 +117,28 @@ Placeholder for a screenshot of the document upload and processing workflow.
 ### Swagger UI
 Placeholder for a screenshot of the FastAPI Swagger documentation.
 
+## Live Demo
+Placeholder for a live deployment URL once the application is hosted.
+
+## Deployment
+Deployment instructions are available in [docs/deployment.md](docs/deployment.md).
+
+## Environment Variables
+
+### Frontend
+- VITE_API_BASE_URL: Base URL for the FastAPI backend.
+
+### Backend
+- APP_NAME: Application name.
+- API_PREFIX: API route prefix.
+- DEBUG: Enables debug mode.
+- ALLOWED_CORS_ORIGINS: Comma-separated list of allowed frontend origins.
+
+## Production Notes
+- Use environment variables for all deployment-specific configuration.
+- Ensure the backend allows the deployed frontend origin through CORS.
+- Set the frontend API base URL to the deployed backend URL.
+
 ## Testing
 Run the following commands:
 
