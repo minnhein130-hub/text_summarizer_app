@@ -19,6 +19,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: linear-gradient(135deg, #020617 0%, #111827 100%);
+  font-size: 16px;
 }
 
 #root {
@@ -31,7 +32,8 @@ a {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
@@ -46,6 +48,8 @@ p {
   display: flex;
   flex-direction: column;
   padding: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .app-header,
@@ -102,20 +106,23 @@ p {
 
 .app-main {
   flex: 1;
-  padding: 24px;
+  padding: 24px 0 0;
   background: rgba(2, 6, 23, 0.72);
 }
 
 .page-card {
   border-radius: 20px;
-  padding: 24px;
-  max-width: 760px;
+  padding: 32px;
+  max-width: 920px;
+  width: 100%;
   margin: 0 auto;
 }
 
 .page-card h2 {
   margin-bottom: 8px;
   color: #f8fafc;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
 }
 
 .page-card p {
@@ -140,7 +147,7 @@ p {
   }
 
   .app-main {
-    padding: 12px;
+    padding: 12px 0 0;
   }
 
   .page-card {

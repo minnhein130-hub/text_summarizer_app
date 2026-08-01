@@ -54,6 +54,24 @@ describe('DocumentsPage', () => {
     })
   })
 
+  it('shows a success message after a successful document upload', async () => {
+    vi.mocked(processDocument).mockResolvedValueOnce({
+      filename: 'report.txt',
+      text: 'Extracted content',
+      summary: 'Short summary',
+      tags: [{ keyword: 'report', score: 0.88 }],
+    })
+
+    render(<DocumentsPage />)
+
+    const fileInput = screen.getByLabelText(/upload file/i)
+    const file = new File(['Extracted content'], 'report.txt', { type: 'text/plain' })
+    fireEvent.change(fileInput, { target: { files: [file] } })
+    fireEvent.click(screen.getByRole('button', { name: /process/i }))
+
+    expect(await screen.findByText(/document processed successfully/i)).toBeInTheDocument()
+  })
+
   it('shows an error message when document processing fails', async () => {
     vi.mocked(processDocument).mockRejectedValueOnce(new Error('Unsupported file type'))
 

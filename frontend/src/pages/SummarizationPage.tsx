@@ -10,31 +10,61 @@ export function SummarizationPage() {
   const [summary, setSummary] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+
+  async function copySummary() {
+    if (!summary.trim()) {
+      setError('There is no summary to copy yet.')
+      setSuccess('')
+      return
+    }
+
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(summary)
+        setSuccess('Summary copied to clipboard.')
+        setError('')
+      } else {
+        throw new Error('Clipboard access is not available in this browser.')
+      }
+    } catch (err) {
+      setError(getErrorMessage(err))
+      setSuccess('')
+    }
+  }
 
   async function handleSummarize() {
     if (!text.trim()) {
-      setError('Please enter text to summarize.')
+      setError('Please enter a few sentences to summarize before continuing.')
+      setSuccess('')
+      setSummary('')
       return
     }
 
     setLoading(true)
     setError('')
+    setSuccess('')
     setSummary('')
 
     try {
       const result = await summarizeText(text, summaryType)
       setSummary(result)
+      setSuccess('Summary generated successfully.')
     } catch (err) {
       setError(getErrorMessage(err))
+      setSummary('')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <section className="page-card">
-      <h2>Summarization</h2>
-      <p>Paste text and generate an extractive or abstractive summary.</p>
+    <section className="page-card" aria-labelledby="summarization-heading">
+      <div className="page-card__header">
+        <p className="page-card__eyebrow">AI help</p>
+        <h2 id="summarization-heading">Summarization</h2>
+        <p>Paste text and generate an extractive or abstractive summary.</p>
+      </div>
 
       <div className="form-group">
         <label htmlFor="summary-text">Input text</label>
@@ -43,9 +73,22 @@ export function SummarizationPage() {
           className="form-control"
           rows={8}
           value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder="Enter the text you want to summarize..."
+          onChange={(event) => {
+            setText(event.target.value)
+            if (error) {
+              setError('')
+            }
+            if (success) {
+              setSuccess('')
+            }
+          }}
+          placeholder="Paste the article, report, or notes you want to condense..."
+          aria-describedby="summary-help"
+          aria-invalid={Boolean(error)}
         />
+        <p id="summary-help" className="input-help">
+          Add enough context so the summary feels complete and useful.
+        </p>
       </div>
 
       <div className="form-group">
@@ -61,17 +104,35 @@ export function SummarizationPage() {
         </select>
       </div>
 
-      <button type="button" className="btn-primary" onClick={handleSummarize} disabled={loading}>
-        Summarize
-      </button>
+      <div className="btn-row">
+        <button type="button" className="btn-primary" onClick={handleSummarize} disabled={loading}>
+          {loading ? 'Generating...' : 'Summarize'}
+        </button>
+      </div>
 
       {loading && <LoadingSpinner label="Generating summary..." />}
       {error && <ErrorMessage message={error} />}
+      {success && (
+        <div className="success-message" role="status" aria-live="polite">
+          {success}
+        </div>
+      )}
+
+      {!loading && !summary && !error && (
+        <div className="empty-state" role="status" aria-live="polite">
+          Ready when you are. Add your source text and generate a concise summary.
+        </div>
+      )}
 
       {summary && !loading && (
-        <div className="result-box">
-          <h3>Summary</h3>
-          <p>{summary}</p>
+        <div className="result-box" aria-live="polite">
+          <div className="btn-row">
+            <h3>Summary</h3>
+            <button type="button" className="btn-secondary" onClick={() => void copySummary()}>
+              Copy Summary
+            </button>
+          </div>
+          <p className="result-text">{summary}</p>
         </div>
       )}
     </section>
