@@ -22,7 +22,7 @@ def summarize_abstractive(payload: AbstractiveSummarizeRequest) -> AbstractiveSu
 
     try:
         summarizer = AbstractiveSummarizer()
-        summary = summarizer.summarize(payload.text)
+        summary = summarizer.summarize(payload.text, payload.summary_length)
     except ValueError as exc:
         logger.warning("Invalid summarization request: %s", exc)
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import Literal
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
@@ -11,8 +11,19 @@ from backend.app.services.preprocessing import clean_text, split_sentences, vali
 
 logger = logging.getLogger(__name__)
 
+SummaryLength = Literal["short", "medium", "long"]
+SUMMARY_LENGTH_TO_SENTENCES: dict[SummaryLength, int] = {
+    "short": 1,
+    "medium": 3,
+    "long": 5,
+}
 
-def summarize_text(text: str, max_sentences: int = 3) -> list[str]:
+
+def summarize_text(
+    text: str,
+    max_sentences: int | None = None,
+    summary_length: SummaryLength = "medium",
+) -> list[str]:
     """Create an extractive summary from text using TF-IDF sentence ranking.
 
     The input text is cleaned, split into sentences, and each sentence is scored
@@ -20,6 +31,13 @@ def summarize_text(text: str, max_sentences: int = 3) -> list[str]:
     order they originally appeared.
     """
     validate_text(text)
+
+    if summary_length not in SUMMARY_LENGTH_TO_SENTENCES and summary_length is not None:
+        valid = ", ".join(sorted(SUMMARY_LENGTH_TO_SENTENCES))
+        raise ValueError(f"Unsupported summary length: {summary_length}. Choose one of: {valid}")
+
+    if max_sentences is None:
+        max_sentences = SUMMARY_LENGTH_TO_SENTENCES[summary_length]
 
     if not isinstance(max_sentences, int):
         logger.error("Invalid max_sentences value: %s", type(max_sentences).__name__)

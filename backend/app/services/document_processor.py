@@ -13,6 +13,8 @@ from backend.app.services.tag_generator import TagGenerator
 
 logger = logging.getLogger(__name__)
 
+SUPPORTED_SUMMARY_LENGTHS = {"short", "medium", "long"}
+
 
 @dataclass(frozen=True)
 class DocumentProcessingResult:
@@ -38,11 +40,16 @@ class DocumentProcessor:
         file_path: str | Path,
         summary_method: str = "extractive",
         tag_backends: list[str] | None = None,
+        summary_length: str = "medium",
     ) -> DocumentProcessingResult:
         """Parse a document, summarize its contents, and generate tags."""
         if summary_method not in self.SUPPORTED_SUMMARY_METHODS:
             logger.error("Unsupported summary method requested: %s", summary_method)
             raise ValueError(f"Unsupported summary method: {summary_method}")
+
+        if summary_length not in SUPPORTED_SUMMARY_LENGTHS:
+            logger.error("Unsupported summary length requested: %s", summary_length)
+            raise ValueError(f"Unsupported summary length: {summary_length}")
 
         resolved_backends = tag_backends or ["keybert"]
         invalid_backends = [backend for backend in resolved_backends if backend not in self.SUPPORTED_TAG_BACKENDS]
@@ -59,7 +66,7 @@ class DocumentProcessor:
             raise RuntimeError(f"Failed to parse document: {file_path}") from exc
 
         try:
-            summary = self._summarize(extracted_text, summary_method)
+            summary = self._summarize(extracted_text, summary_method, summary_length)
         except Exception as exc:  # pragma: no cover - defensive logging
             logger.exception("Summary generation failed for %s", file_path)
             raise RuntimeError("Failed to generate summary") from exc
@@ -79,10 +86,10 @@ class DocumentProcessor:
             generated_tags=generated_tags,
         )
 
-    def _summarize(self, text: str, summary_method: str) -> str:
+    def _summarize(self, text: str, summary_method: str, summary_length: str = "medium") -> str:
         """Create a summary using the requested method."""
         if summary_method == "extractive":
-            sentences = summarize_extractively(text)
+            sentences = summarize_extractively(text, summary_length=summary_length)
             return "\n".join(sentences)
 
-        return self.abstractive_summarizer.summarize(text)
+        return self.abstractive_summarizer.summarize(text, summary_length)

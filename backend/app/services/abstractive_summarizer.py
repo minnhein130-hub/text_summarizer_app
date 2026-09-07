@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import Any, Literal
 
 from transformers import pipeline
 
 from backend.app.services.preprocessing import clean_text, validate_text
 
 logger = logging.getLogger(__name__)
+
+SummaryLength = Literal["short", "medium", "long"]
+SUMMARY_LENGTH_PRESETS: dict[SummaryLength, dict[str, int]] = {
+    "short": {"max_length": 80, "min_length": 20},
+    "medium": {"max_length": 130, "min_length": 30},
+    "long": {"max_length": 200, "min_length": 45},
+}
 
 
 class AbstractiveSummarizer:
@@ -36,15 +43,25 @@ class AbstractiveSummarizer:
             )
         return self._pipeline
 
-    def summarize(self, text: str) -> str:
+    def summarize(self, text: str, summary_length: SummaryLength = "medium") -> str:
         """Generate an abstractive summary for the supplied text."""
         validate_text(text)
 
+        if summary_length not in SUMMARY_LENGTH_PRESETS:
+            valid = ", ".join(sorted(SUMMARY_LENGTH_PRESETS))
+            raise ValueError(f"Unsupported summary length: {summary_length}. Choose one of: {valid}")
+
         cleaned_text = clean_text(text)
-        logger.debug("Generating abstractive summary")
+        config = SUMMARY_LENGTH_PRESETS[summary_length]
+        logger.debug("Generating abstractive summary with length %s", summary_length)
 
         try:
-            result = self._get_pipeline()(cleaned_text, max_length=130, min_length=30, do_sample=False)
+            result = self._get_pipeline()(
+                cleaned_text,
+                max_length=config["max_length"],
+                min_length=config["min_length"],
+                do_sample=False,
+            )
         except Exception as exc:  # pragma: no cover - defensive logging
             logger.exception("Abstractive summarization failed")
             raise RuntimeError("Failed to generate abstractive summary") from exc

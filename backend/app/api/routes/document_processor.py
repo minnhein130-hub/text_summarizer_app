@@ -34,6 +34,7 @@ async def process_document(
     file: UploadFile = File(...),
     summarizer_type: str = Form(default="extractive"),
     tagger_type: str = Form(default="keybert"),
+    summary_length: str = Form(default="medium"),
 ) -> ProcessDocumentResponse:
     """Process an uploaded document and return extracted text, summary, and tags."""
     logger.info("Received document processing request for %s", file.filename)
@@ -49,6 +50,10 @@ async def process_document(
     if tagger_type not in SUPPORTED_TAGGERS:
         logger.warning("Unsupported tagger type: %s", tagger_type)
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Invalid tagger type")
+
+    if summary_length not in {"short", "medium", "long"}:
+        logger.warning("Unsupported summary length: %s", summary_length)
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Invalid summary length")
 
     contents = await file.read()
     if not contents:
@@ -71,6 +76,7 @@ async def process_document(
             temp_path,
             summary_method=summarizer_type,
             tag_backends=[tagger_type],
+            summary_length=summary_length,
         )
     except ValueError as exc:
         logger.warning("Document processing request invalid: %s", exc)
