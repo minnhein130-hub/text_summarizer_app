@@ -1,6 +1,7 @@
 import { apiClient } from './client'
 
 export type SummarizerType = 'extractive' | 'abstractive'
+export type SummaryLength = 'short' | 'medium' | 'long'
 export type TaggerType = 'keybert' | 'yake' | 'rake'
 
 export interface ParseDocumentResponse {
@@ -32,11 +33,13 @@ export async function processDocument(
   file: File,
   summarizerType: SummarizerType,
   taggerType: TaggerType,
+  summaryLength: SummaryLength = 'medium',
 ): Promise<ProcessDocumentResponse> {
   const formData = new FormData()
   formData.append('file', file)
   formData.append('summarizer_type', summarizerType)
   formData.append('tagger_type', taggerType)
+  formData.append('summary_length', summaryLength)
 
   const { data } = await apiClient.post<ProcessDocumentResponse>('/api/process-document', formData)
   return data

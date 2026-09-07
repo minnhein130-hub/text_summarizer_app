@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { summarizeText, type SummarizerType } from '../api/summarizer'
+import { summarizeText, type SummaryLength, type SummarizerType } from '../api/summarizer'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { LoadingSpinner } from '../components/LoadingSpinner'
 import { getErrorMessage } from '../utils/errors'
@@ -7,6 +7,7 @@ import { getErrorMessage } from '../utils/errors'
 export function SummarizationPage() {
   const [text, setText] = useState('')
   const [summaryType, setSummaryType] = useState<SummarizerType>('extractive')
+  const [summaryLength, setSummaryLength] = useState<SummaryLength>('medium')
   const [summary, setSummary] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -47,7 +48,7 @@ export function SummarizationPage() {
     setSummary('')
 
     try {
-      const result = await summarizeText(text, summaryType)
+      const result = await summarizeText(text, summaryType, summaryLength)
       setSummary(result)
       setSuccess('Summary generated successfully.')
     } catch (err) {
@@ -101,6 +102,20 @@ export function SummarizationPage() {
         >
           <option value="extractive">Extractive</option>
           <option value="abstractive">Abstractive</option>
+        </select>
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="summary-length">Summary length</label>
+        <select
+          id="summary-length"
+          className="form-control"
+          value={summaryLength}
+          onChange={(event) => setSummaryLength(event.target.value as SummaryLength)}
+        >
+          <option value="short">Short</option>
+          <option value="medium">Medium</option>
+          <option value="long">Long</option>
         </select>
       </div>
 

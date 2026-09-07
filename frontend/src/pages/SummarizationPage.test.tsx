@@ -39,6 +39,24 @@ describe('SummarizationPage', () => {
     })
   })
 
+  it('sends the selected summary length when generating a summary', async () => {
+    vi.mocked(summarizeText).mockResolvedValueOnce('A concise summary')
+
+    render(<SummarizationPage />)
+
+    fireEvent.change(screen.getByLabelText(/input text/i), {
+      target: { value: 'Sample text' },
+    })
+    fireEvent.change(screen.getByLabelText(/summary length/i), {
+      target: { value: 'long' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /summarize/i }))
+
+    await waitFor(() => {
+      expect(summarizeText).toHaveBeenCalledWith('Sample text', 'extractive', 'long')
+    })
+  })
+
   it('shows a success message after a successful summary', async () => {
     vi.mocked(summarizeText).mockResolvedValueOnce('A concise summary')
 
